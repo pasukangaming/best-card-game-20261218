@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Duel — a card battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> EMBERFALL DUEL</div>
+    <div class="top-stats">
+      <span id="level-pill" class="pill">Level 1 · The Ashen Gate</span>
+      <span id="score-pill" class="pill">Score 0</span>
+      <span id="streak-pill" class="pill">Streak 0</span>
+      <button id="sound-btn" class="icon-btn" title="Toggle sound (M)">♪ Sound on</button>
+      <button id="help-btn" class="icon-btn" title="How to play (H)">? How to play</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="opponent-zone" class="fighter-zone">
+      <div class="fighter-card foe">
+        <div class="portrait foe-portrait" id="foe-portrait">♞</div>
+        <div class="fighter-meta">
+          <div class="fighter-name" id="foe-name">Mara, Ashen Duelist</div>
+          <div class="hp-row"><span class="hp-label">♥</span>
+            <div class="hp-bar"><div id="foe-hp-fill" class="hp-fill foe-fill"></div></div>
+            <span id="foe-hp-text" class="hp-text">30 / 30</span>
+          </div>
+          <div class="status-row">
+            <span id="foe-shield" class="status shield">🛡 Shield 0</span>
+            <span id="foe-deck" class="status">Deck 18</span>
+            <span id="foe-energy" class="status energy">⚡ 3</span>
+          </div>
+        </div>
+      </div>
+      <div id="foe-hand" class="foe-hand" aria-label="Opponent hand"></div>
+      <div id="foe-played" class="played-slot" aria-live="polite"></div>
+    </section>
+
+    <section id="midline">
+      <div id="turn-banner">Your turn — play cards, then end your turn</div>
+      <div id="battle-log" aria-live="polite"></div>
+      <div id="mid-actions">
+        <button id="end-turn-btn">End Turn ⏎</button>
+        <div id="combo-meter" title="Playing 3 cards in one turn triggers Ember Combo">
+          <span>Ember Combo</span><div class="combo-pips"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="player-zone" class="fighter-zone">
+      <div class="fighter-card hero">
+        <div class="portrait hero-portrait">♜</div>
+        <div class="fighter-meta">
+          <div class="fighter-name">You · Ember Knight</div>
+          <div class="hp-row"><span class="hp-label">♥</span>
+            <div class="hp-bar"><div id="hero-hp-fill" class="hp-fill hero-fill"></div></div>
+            <span id="hero-hp-text" class="hp-text">30 / 30</span>
+          </div>
+          <div class="status-row">
+            <span id="hero-shield" class="status shield">🛡 Shield 0</span>
+            <span id="hero-deck" class="status">Deck 18</span>
+            <span id="hero-discard" class="status">Discard 0</span>
+          </div>
+        </div>
+        <div class="energy-orb" title="Energy refills each turn">
+          <span id="energy-now">3</span><small>/ <span id="energy-max">3</span> ⚡</small>
+        </div>
+      </div>
+      <div id="hand" class="hand" aria-label="Your hand"></div>
+    </section>
+    <div id="fx-layer"></div>
+  </main>
+
+  <footer id="hintbar">Click a card or press <b>1–6</b> to play it · <b>Enter</b> ends turn · <b>H</b> help · <b>M</b> sound · Hover a card to read it big</footer>
+
+  <div id="overlay" class="overlay">
+    <div class="panel" id="panel"></div>
+  </div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
